@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+    int id;
+    float preco;
+} Produto;
+
+void aplicar_desconto(Produto *produto, float percentual) {
+    produto->preco = produto->preco - (produto->preco * percentual / 100);
+}
+
+void imprimir_produtos(Produto *ptr, int quantidade) {
+    for (int i = 0; i < quantidade; i++) {
+        printf("Produto ID: %d\n", (ptr + i)->id);
+        printf("Preço: R$ %.2f\n\n", (ptr + i)->preco);
+    }
+}
+
+int main() {
+    int quantidade;
+
+    printf("Quantos produtos deseja cadastrar? ");
+    scanf("%d", &quantidade);
+
+    Produto *produtos = malloc(quantidade * sizeof(Produto));
+
+    if (produtos == NULL) {
+        printf("Erro ao alocar memória.\n");
+        return 1;
+    }
+
+    for (int i = 0; i < quantidade; i++) {
+        printf("\nDigite o ID do produto %d: ", i + 1);
+        scanf("%d", &(produtos + i)->id);
+
+        printf("Digite o preço do produto %d: ", i + 1);
+        scanf("%f", &(produtos + i)->preco);
+    }
+
+    printf("\nProdutos cadastrados:\n\n");
+    imprimir_produtos(produtos, quantidade);
+
+    if (quantidade > 0) {
+        aplicar_desconto(produtos, 10);
+
+        printf("Após aplicar 10%% de desconto no primeiro produto:\n\n");
+        imprimir_produtos(produtos, quantidade);
+    }
+
+    free(produtos);
+
+    return 0;
+}
